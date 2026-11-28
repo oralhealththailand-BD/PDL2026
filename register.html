@@ -173,13 +173,19 @@ a{color:var(--blue)}
   <section id="s-intro">
     <h2>ก่อนเริ่ม</h2>
     <p class="lede">การกรอกแบบฟอร์มนี้เป็นการแสดงความประสงค์ ยังไม่ใช่การยืนยันสิทธิ์เข้าอบรม</p>
+
+    <div class="note" id="introOnlyLocal" style="display:none;border-left-color:#a5371f;background:#fdf1f0">
+      <b>ขณะนี้เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่น</b>
+      โควตาสังกัดกระทรวงสาธารณสุขของรุ่นที่ 3 เต็มแล้ว
+      ผู้สังกัด อบจ. และ รพ.สต. ถ่ายโอน ยังสมัครได้ถึงกำหนดปิดรับ
+    </div>
     <p>การอบรมจัดขึ้น 3 รุ่น รุ่นละ 80 คน แบ่งเป็นสังกัดกระทรวงสาธารณสุข 40 คน และองค์การบริหารส่วนจังหวัด 40 คน ท่านจะถูกจัดเข้ารุ่นตามเขตสุขภาพของจังหวัดที่ปฏิบัติงาน</p>
 
     <table class="runs">
       <thead><tr><th>รุ่น</th><th>เขตสุขภาพ</th><th>วันอบรม</th><th>สถานที่</th><th>ปิดรับสมัคร</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>7, 8, 9, 10</td><td>18–20 พ.ย. 2569</td><td>นครราชสีมา</td><td class="wait">2 ต.ค. 2569 (ปิดแล้ว)</td></tr>
-        <tr><td>2</td><td>4, 5, 6, 11, 12, 13</td><td>24–26 พ.ย. 2569</td><td>กรุงเทพฯ หรือปริมณฑล</td><td class="wait">2 ต.ค. 2569 (ปิดแล้ว)</td></tr>
+        <tr><td>2</td><td>4, 5, 6, 11, 12, 13</td><td>24–26 พ.ย. 2569</td><td>The Idle ปทุมธานี</td><td class="wait">2 ต.ค. 2569 (ปิดแล้ว)</td></tr>
         <tr><td>3</td><td><b>ทุกเขต</b></td><td>22–24 ธ.ค. 2569</td><td>The Imperial พิษณุโลก</td><td><b>30 พ.ย. 2569</b></td></tr>
       </tbody>
     </table>
@@ -260,8 +266,11 @@ a{color:var(--blue)}
     <div class="field">
       <label class="q">สังกัด <span class="req">*</span></label>
       <div class="opts" data-name="affiliation">
-        <label class="opt"><input type="radio" name="affiliation" value="กระทรวงสาธารณสุข (สสจ.)" onchange="showAssign()"><span>กระทรวงสาธารณสุข <small>ผู้จัดรับผิดชอบค่าที่พัก (พักคู่เท่านั้น) หากประสงค์พักเดี่ยวจะมีข้อคำถามในตอนถัด ๆ ไป</small></span></label>
+        <label class="opt" id="optMoph"><input type="radio" name="affiliation" value="กระทรวงสาธารณสุข (สสจ.)" onchange="showAssign()"><span>กระทรวงสาธารณสุข <small>ผู้จัดรับผิดชอบค่าที่พัก (พักคู่เท่านั้น) หากประสงค์พักเดี่ยวจะมีข้อคำถามในตอนถัด ๆ ไป</small></span></label>
         <label class="opt"><input type="radio" name="affiliation" value="อบจ. (รพ.สต. ถ่ายโอน)" onchange="showAssign()"><span>องค์การบริหารส่วนจังหวัด — รพ.สต. ถ่ายโอน - กรุงเทพมหานคร <small>ผู้อบรมเบิกค่าที่พักจากต้นสังกัด</small></span></label>
+      </div>
+      <div id="onlyLocalNote" class="hint" style="display:none;margin-top:10px;color:#a5371f">
+        ขณะนี้โควตาสังกัดกระทรวงสาธารณสุขเต็มแล้ว เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่น
       </div>
     </div>
 
@@ -559,6 +568,28 @@ function okScreen(){
   go('area');
 }
 
+/* รับเฉพาะ อปท. — ต้องตั้งให้ตรงกับ ONLY_LOCAL ใน Code.gs
+   ฝั่งนี้ทำหน้าที่แค่ไม่ให้คนกรอกเสียเวลาฟรี ด่านจริงอยู่ที่เซิร์ฟเวอร์ */
+var ONLY_LOCAL = true;
+
+function applyOnlyLocal(){
+  if(!ONLY_LOCAL) return;
+  var opt = document.getElementById('optMoph');
+  if(opt){
+    var r = opt.querySelector('input');
+    if(r){ r.disabled = true; r.checked = false; }
+    opt.style.opacity = '.45';
+    opt.style.cursor = 'not-allowed';
+    var sm = opt.querySelector('small');
+    if(sm) sm.textContent = 'ขณะนี้โควตาเต็มแล้ว ไม่เปิดรับ';
+  }
+  var note = document.getElementById('onlyLocalNote');
+  if(note) note.style.display = 'block';
+  var intro = document.getElementById('introOnlyLocal');
+  if(intro) intro.style.display = 'block';
+}
+document.addEventListener('DOMContentLoaded', applyOnlyLocal);
+
 function showAssign(){
   var p=val('province'), a=radio('affiliation'), box=$('assign');
   if(!p){ box.classList.add('hide'); return; }
@@ -580,6 +611,8 @@ function showAssign(){
 
 function okArea(){
   if(!radio('affiliation')) return showErr('กรุณาเลือกสังกัด');
+  if(ONLY_LOCAL && radio('affiliation').indexOf('อบจ')<0)
+    return showErr('ขณะนี้เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่นเท่านั้น');
   if(!val('province'))      return showErr('กรุณาเลือกจังหวัด');
   var r=runOf(zoneOf(val('province')));
   if(isClosed(r)) return showErr(r.label+' ปิดรับการแสดงความประสงค์แล้วเมื่อ '+r.closeText+' — สอบถามเพิ่มเติม '+CONTACT);
