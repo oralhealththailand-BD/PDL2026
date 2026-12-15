@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รุ่นที่ 3 เลื่อนวันอบรม | ผู้นำทันตกรรมป้องกันระดับปฐมภูมิ</title>
+<meta name="description" content="รุ่นที่ 3 เลื่อนวันอบรมเป็น 10-12 กุมภาพันธ์ 2570 ผู้ที่ยืนยันสิทธิ์ไว้แล้วกรุณายืนยันอีกครั้ง และเปิดรับสมัครเพิ่มเติมจากทุกเขตสุขภาพ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== ไฟล์นี้รวมทุกอย่างไว้ในตัวเอง ไม่ต้องมีโฟลเดอร์ assets ===== */
+
+:root{
+  --navy:#0b1c33; --navy-2:#12305c; --blue:#1c4fd8; --blue-dk:#1740ae;
+  --tint:#eef3fd; --silver:#e6eaf1; --steel:#f4f6fa;
+  --line:#e0e5ee; --ink:#0d1b2e; --muted:#5a6779;
+  --info-bg:#f3f7fe; --warn:#a86a12; --warn-bg:#fdf5e6;
+  --danger:#b42318; --danger-bg:#fdf1f0; --danger-line:#f0c3bd;
+  --ok:#1a7f52; --ok-bg:#eaf6f0;
+  --wrap:900px; --r:16px; --r-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans Thai','Segoe UI',Tahoma,sans-serif;background:var(--steel);
+  color:var(--ink);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+
+.masthead{background:linear-gradient(158deg,var(--navy) 0%,#102a52 58%,var(--navy-2) 100%);
+  color:#fff;position:relative;overflow:hidden}
+.masthead::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 46px);
+  pointer-events:none}
+.masthead .in{max-width:var(--wrap);margin:0 auto;padding:1.9rem 1.25rem 1.6rem;position:relative}
+.org{font-size:.82rem;letter-spacing:.04em;color:#a9c0e8;margin-bottom:.5rem}
+.masthead h1{font-size:1.5rem;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.masthead .sub{margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.93rem;color:#c5d6f0}
+
+main{max-width:var(--wrap);margin:0 auto;padding:1.5rem 1.25rem 1rem}
+footer{max-width:var(--wrap);margin:0 auto;padding:.6rem 1.25rem 3rem;color:var(--muted);font-size:.85rem}
+footer .fin{border-top:1px solid var(--line);padding-top:1rem}
+footer .fin b{display:block;color:var(--ink);font-weight:600}
+
+/* ---- กล่องแจ้งเปลี่ยนวัน ---- */
+.change{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:1.2rem 1.35rem;margin-bottom:1.1rem;box-shadow:0 1px 2px rgba(11,28,51,.05)}
+.change h2{font-size:1.1rem;font-weight:600;color:var(--danger);margin-bottom:.9rem}
+.dates{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.dbox{flex:1 1 180px;min-width:0}
+.dbox .lab{font-size:.78rem;color:var(--muted);letter-spacing:.03em}
+.dbox .old{font-size:1.02rem;color:#8a94a6;text-decoration:line-through}
+.dbox .new{font-size:1.28rem;font-weight:700;color:var(--navy);line-height:1.35}
+.arrow{color:var(--blue);font-size:1.5rem;font-weight:700;flex:0 0 auto}
+.place{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.93rem}
+.place b{color:var(--navy)}
+.place .same{display:inline-block;background:var(--ok-bg);color:var(--ok);font-size:.76rem;
+  font-weight:600;padding:.12rem .55rem;border-radius:999px;margin-left:.35rem;vertical-align:.08em}
+
+/* ---- นับถอยหลัง ---- */
+.cd{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;
+  background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:var(--r-sm);
+  padding:.75rem 1.05rem;margin-bottom:1.3rem;font-size:.94rem}
+.cd .big{font-size:1.15rem;font-weight:700;color:var(--danger)}
+.cd .lab{color:#8c1c14}
+.cd.quiet{background:var(--steel);border-color:var(--line)}
+.cd.quiet .big{color:var(--navy)} .cd.quiet .lab{color:var(--muted)}
+
+/* ---- สองช่องให้เลือก ---- */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.4rem}
+@media(max-width:700px){ .pick{grid-template-columns:1fr} }
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.35rem 1.35rem 1.45rem;
+  display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(11,28,51,.05);
+  border-top:4px solid var(--blue);transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 6px 20px rgba(11,28,51,.1);transform:translateY(-2px)}
+.card.off{border-top-color:var(--silver);background:#fbfcfe}
+.card.off:hover{box-shadow:0 1px 2px rgba(11,28,51,.05);transform:none}
+
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--blue);margin-bottom:.45rem}
+.card.off .tag{color:var(--muted)}
+.card h3{font-size:1.16rem;font-weight:600;line-height:1.45;margin-bottom:.55rem;color:var(--navy)}
+.card p{font-size:.93rem;color:var(--muted);margin-bottom:.9rem}
+.card ul{list-style:none;font-size:.9rem;margin-bottom:1.15rem}
+.card li{padding-left:1.15rem;position:relative;margin-bottom:.3rem}
+.card li::before{content:'';position:absolute;left:.25rem;top:.72em;width:5px;height:5px;
+  border-radius:50%;background:var(--blue)}
+.card.off li::before{background:var(--silver)}
+.card .sp{flex:1}
+
+.btn{display:block;text-align:center;font-family:inherit;font-size:1rem;font-weight:600;
+  padding:.78rem 1.3rem;border:0;border-radius:var(--r-sm);background:var(--blue);color:#fff;
+  text-decoration:none;cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--blue-dk)}
+.btn.dead{background:var(--silver);color:var(--muted);cursor:not-allowed;pointer-events:none}
+
+.note{border-left:3px solid var(--blue);background:var(--info-bg);padding:.85rem 1.05rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0;margin-bottom:1.1rem;font-size:.93rem}
+.note b{display:block;margin-bottom:.15rem;color:var(--navy)}
+.note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.note a{font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="in">
+    <div class="org">สำนักทันตสาธารณสุข กรมอนามัย กระทรวงสาธารณสุข</div>
+    <h1>ประชุมเชิงปฏิบัติการพัฒนาศักยภาพทันตบุคลากร<br>สู่การเป็นผู้นำทันตกรรมป้องกันในระดับปฐมภูมิ</h1>
+    <div class="sub">รุ่นที่ 3 — แจ้งเปลี่ยนแปลงวันอบรม และเปิดรับสมัครเพิ่มเติม</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="change">
+    <h2>รุ่นที่ 3 เลื่อนวันอบรม</h2>
+    <div class="dates">
+      <div class="dbox">
+        <div class="lab">กำหนดเดิม</div>
+        <div class="old">22-24 ธันวาคม 2569</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="dbox">
+        <div class="lab">กำหนดใหม่</div>
+        <div class="new">10-12 กุมภาพันธ์ 2570</div>
+      </div>
+    </div>
+    <div class="place">
+      <b>สถานที่</b> The Imperial Hotel and Convention Centre Phitsanulok จังหวัดพิษณุโลก
+      <span class="same">ไม่เปลี่ยน</span>
+    </div>
+  </section>
+
+  <div class="cd" id="cd"><span class="lab">กำลังตรวจสอบกำหนดเวลา…</span></div>
+
+  <div class="pick">
+
+    <!-- ช่องที่ 1 -->
+    <section class="card" id="cardOld">
+      <div class="tag" id="tagOld">สำหรับผู้ที่ยืนยันสิทธิ์ไว้แล้ว</div>
+      <h3 id="headOld">ท่านเคยยืนยันเข้าร่วมไว้แล้ว</h3>
+      <p id="pOld">สำหรับผู้ที่ได้รับคัดเลือกและยืนยันเข้าร่วมไว้แล้วตั้งแต่กำหนดเดิม
+         เนื่องจากวันอบรมเปลี่ยนไป จึงต้องกลับมายืนยันอีกครั้ง</p>
+      <ul id="ulOld">
+        <li>ข้อมูลที่เคยกรอกไว้จะถูกดึงมาแสดงให้อัตโนมัติ</li>
+        <li>ตรวจสอบว่ายังเป็นไปตามเดิม แก้ไขได้ตามต้องการ</li>
+        <li>แล้วตอบว่ายังสะดวกเข้าร่วมตามวันใหม่หรือไม่</li>
+        <li>เข้าระบบด้วยเลขที่การสมัคร พร้อมอีเมลหรือเบอร์โทรศัพท์ที่ลงทะเบียนไว้</li>
+      </ul>
+      <div class="sp"></div>
+      <a class="btn" id="btnOld" href="confirm.html">เข้าหน้ายืนยันสิทธิ์</a>
+    </section>
+
+    <!-- ช่องที่ 2 -->
+    <section class="card" id="cardNew">
+      <div class="tag" id="tagNew">สำหรับผู้ที่ยังไม่เคยสมัคร</div>
+      <h3 id="headNew">สมัครเข้าร่วมรุ่นที่ 3</h3>
+      <p id="pNew">เปิดรับสมัครเพิ่มเติมสำหรับผู้ที่ยังไม่เคยแสดงความประสงค์
+         เนื่องจากมีที่นั่งว่างเพิ่มเติมหลังการเลื่อนวัน</p>
+      <ul id="ulNew">
+        <li>รับจาก<b>ทุกเขตสุขภาพ</b> และ<b>ทุกสังกัด</b></li>
+        <li>ปิดรับสมัคร 28 ธันวาคม 2569 เวลา 16.30 น.</li>
+        <li>ประกาศผลการคัดเลือก 5 มกราคม 2570</li>
+        <li>ผู้ได้รับคัดเลือกยืนยันสิทธิ์ภายใน 12 มกราคม 2570</li>
+      </ul>
+      <div class="sp"></div>
+      <a class="btn" id="btnNew" href="register.html">แสดงความประสงค์เข้าร่วม</a>
+    </section>
+
+  </div>
+
+  <div class="note" id="noteWait">
+    <b>เคยสมัครไว้แล้ว แต่ยังไม่ได้รับการคัดเลือก</b>
+    ไม่ต้องสมัครซ้ำ รายชื่อของท่านยังอยู่ในระบบและจะถูกนำมาพิจารณาในรอบนี้ด้วย
+    กรุณารอประกาศผลวันที่ 5 มกราคม 2570 ทางอีเมลที่ลงทะเบียนไว้
+  </div>
+
+  <div class="note warn">
+    <b>หากไม่ตอบกลับภายในกำหนด</b>
+    ผู้ที่ยืนยันสิทธิ์ไว้แล้วแต่ไม่กลับมายืนยันภายใน 28 ธันวาคม 2569 เวลา 16.30 น.
+    จะถือว่าสละสิทธิ์ และสำนักฯ จะจัดสรรที่นั่งให้ผู้อื่นต่อไป
+    หากวันใหม่ไม่สะดวก ขอความกรุณาแจ้งสละสิทธิ์ในระบบ เพื่อให้จัดสรรที่นั่งได้ทันกำหนด
+  </div>
+
+  <div class="note">
+    <b>หน้าอื่นที่เกี่ยวข้อง</b>
+    <a href="index.html">หน้าแรกของโครงการ</a> ·
+    <a href="status.html">ดูสถานะการยืนยันสิทธิ์</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="fin">
+    <b>ผู้ประสานงานรุ่นที่ 3</b>
+    คุณรพีภัทร์ นาคดี โทร 02 590 4215<br>
+    สำนักทันตสาธารณสุข กรมอนามัย กระทรวงสาธารณสุข
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+ * หน้านี้เปลี่ยนตัวเองตามช่วงเวลา จึงไม่ต้องกลับมาแก้ตอนประกาศผล
+ *
+ * ช่วง A  ถึง 28 ธ.ค. 16.30   คนเดิมยืนยันซ้ำ · คนใหม่สมัครได้
+ * ช่วง B  28 ธ.ค. - 5 ม.ค.     ปิดทั้งสองช่อง รอประกาศผล
+ * ช่วง C  5 ม.ค. - 12 ม.ค.     ผู้ได้รับคัดเลือกรอบใหม่ยืนยันสิทธิ์
+ * ช่วง D  หลัง 12 ม.ค.         ปิดทั้งหมด
+ *
+ * แก้วันที่ตรงนี้ที่เดียว และต้องตรงกับ Code.gs กับ Confirm.gs
+ * ============================================================ */
+var T = {
+  reconfirmClose: new Date('2026-12-28T16:30:00+07:00'),   // คนเดิมยืนยันซ้ำ + ปิดรับสมัคร
+  announce:       new Date('2027-01-05T09:00:00+07:00'),   // ประกาศผลรอบใหม่
+  confirmClose:   new Date('2027-01-12T16:30:00+07:00'),   // คนใหม่ยืนยันสิทธิ์
+  announceText:   '5 มกราคม 2570',
+  trainStart:     new Date('2027-02-10T08:30:00+07:00')
+};
+
+function $(id){ return document.getElementById(id); }
+
+function thDate(d){
+  var m=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน',
+         'กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  return d.getDate()+' '+m[d.getMonth()]+' '+(d.getFullYear()+543);
+}
+
+/** เหลืออีกเท่าไร เขียนแบบคนพูด ไม่ใช่ตัวเลขวิ่ง */
+function left(to){
+  var ms = to - new Date();
+  if(ms <= 0) return null;
+  var d = Math.floor(ms/86400000), h = Math.floor(ms%86400000/3600000);
+  if(d >= 1) return d+' วัน'+(h?' '+h+' ชั่วโมง':'');
+  var mi = Math.floor(ms%3600000/60000);
+  if(h >= 1) return h+' ชั่วโมง'+(mi?' '+mi+' นาที':'');
+  return mi+' นาที';
+}
+
+function setCard(pre, o){
+  if(o.tag  !== undefined) $('tag'+pre).textContent  = o.tag;
+  if(o.head !== undefined) $('head'+pre).textContent = o.head;
+  if(o.p    !== undefined) $('p'+pre).textContent    = o.p;
+  if(o.list !== undefined) $('ul'+pre).innerHTML     = o.list.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+  if(o.btn  !== undefined) $('btn'+pre).textContent  = o.btn;
+  if(o.href !== undefined) $('btn'+pre).href         = o.href;
+  $('card'+pre).classList.toggle('off', !!o.off);
+  $('btn'+pre).classList.toggle('dead', !!o.off);
+  if(o.off) $('btn'+pre).removeAttribute('href');
+}
+
+function render(){
+  var now = new Date();
+
+  /* ---------- ช่วง A ---------- */
+  if(now <= T.reconfirmClose){
+    var l = left(T.reconfirmClose);
+    $('cd').className = 'cd';
+    $('cd').innerHTML = '<span class="lab">เหลือเวลาอีก</span>' +
+      '<span class="big">'+l+'</span>' +
+      '<span class="lab">ปิด '+thDate(T.reconfirmClose)+' เวลา 16.30 น. ' +
+      'ทั้งการยืนยันซ้ำและการรับสมัคร</span>';
+    return;
+  }
+
+  /* ---------- ช่วง B ---------- */
+  if(now < T.announce){
+    $('cd').className = 'cd quiet';
+    $('cd').innerHTML = '<span class="lab">ปิดรับแล้วเมื่อ '+thDate(T.reconfirmClose)+' เวลา 16.30 น.</span>' +
+      '<span class="big">ประกาศผล '+T.announceText+'</span>';
+    setCard('Old', { off:true, tag:'ปิดรอบแล้ว',
+      head:'หมดเขตยืนยันซ้ำแล้ว',
+      p:'ผู้ที่ยืนยันไว้แล้วและกลับมายืนยันวันใหม่ทันกำหนด ถือว่ามีสิทธิ์เข้าอบรมเรียบร้อย',
+      list:['หากมีข้อสงสัย กรุณาติดต่อผู้ประสานงาน'], btn:'หมดเขตแล้ว' });
+    setCard('New', { off:true, tag:'ปิดรับสมัครแล้ว',
+      head:'ปิดรับสมัครแล้ว',
+      p:'สำนักฯ อยู่ระหว่างพิจารณาจัดสรรที่นั่ง',
+      list:['ประกาศผลการคัดเลือก '+T.announceText,
+            'แจ้งผลทางอีเมลที่ลงทะเบียนไว้'], btn:'ปิดรับสมัครแล้ว' });
+    $('noteWait').innerHTML = '<b>อยู่ระหว่างพิจารณาจัดสรรที่นั่ง</b>' +
+      'ผู้ที่แสดงความประสงค์ไว้ทุกท่านจะได้รับแจ้งผลทางอีเมลในวันที่ '+T.announceText;
+    return;
+  }
+
+  /* ---------- ช่วง C ---------- */
+  if(now <= T.confirmClose){
+    var l2 = left(T.confirmClose);
+    $('cd').className = 'cd';
+    $('cd').innerHTML = '<span class="lab">ผู้ได้รับคัดเลือกรอบใหม่ ยืนยันสิทธิ์ภายใน</span>' +
+      '<span class="big">'+l2+'</span>' +
+      '<span class="lab">ปิด '+thDate(T.confirmClose)+' เวลา 16.30 น.</span>';
+    setCard('Old', { tag:'สำหรับผู้ได้รับคัดเลือก',
+      head:'ยืนยันสิทธิ์เข้ารับการอบรม',
+      p:'สำหรับผู้ที่ได้รับแจ้งผลการคัดเลือกทางอีเมล กรุณายืนยันสิทธิ์ภายในกำหนด ' +
+        'หากพ้นกำหนดจะถือว่าสละสิทธิ์',
+      list:['เข้าระบบด้วยเลขที่การสมัคร พร้อมอีเมลหรือเบอร์โทรศัพท์ที่ลงทะเบียนไว้',
+            'กรุณาแจ้งผู้บังคับบัญชาและต้นสังกัดก่อนยืนยันสิทธิ์',
+            'ตรวจสอบว่าเข้าร่วมได้ครบทั้ง 3 วัน',
+            'ปิดยืนยัน '+thDate(T.confirmClose)+' เวลา 16.30 น.'],
+      btn:'เข้าหน้ายืนยันสิทธิ์' });
+    setCard('New', { off:true, tag:'ปิดรับสมัครแล้ว',
+      head:'ปิดรับสมัครแล้ว',
+      p:'การรับสมัครรุ่นที่ 3 ปิดแล้วเมื่อ '+thDate(T.reconfirmClose),
+      list:['หากมีรุ่นหรือหลักสูตรใหม่ สำนักฯ จะประชาสัมพันธ์ให้ทราบ'],
+      btn:'ปิดรับสมัครแล้ว' });
+    $('noteWait').innerHTML = '<b>ไม่ได้รับอีเมลแจ้งผล</b>' +
+      'กรุณาตรวจกล่องจดหมายขยะก่อน หากยังไม่พบ โปรดติดต่อผู้ประสานงานตามเบอร์ด้านล่าง';
+    return;
+  }
+
+  /* ---------- ช่วง D ---------- */
+  $('cd').className = 'cd quiet';
+  $('cd').innerHTML = (new Date() < T.trainStart)
+    ? '<span class="lab">ปิดการยืนยันสิทธิ์แล้ว</span><span class="big">อบรม 10-12 กุมภาพันธ์ 2570</span>'
+    : '<span class="lab">การอบรมรุ่นที่ 3 เสร็จสิ้นแล้ว</span>';
+  setCard('Old', { off:true, tag:'ปิดรอบแล้ว', head:'ปิดการยืนยันสิทธิ์แล้ว',
+    p:'หมดเขตเมื่อ '+thDate(T.confirmClose)+' เวลา 16.30 น.',
+    list:['หากมีข้อสงสัย กรุณาติดต่อผู้ประสานงาน'], btn:'ปิดแล้ว' });
+  setCard('New', { off:true, tag:'ปิดรับสมัครแล้ว', head:'ปิดรับสมัครแล้ว',
+    p:'หากมีรุ่นหรือหลักสูตรใหม่ สำนักฯ จะประชาสัมพันธ์ให้ทราบ',
+    list:['ติดตามข่าวสารได้จากหน้าแรกของโครงการ'], btn:'ปิดรับสมัครแล้ว' });
+  $('noteWait').style.display = 'none';
+}
+
+render();
+setInterval(render, 60000);   /* ขยับทุกนาที พอสำหรับหน่วยที่ใหญ่กว่านาที */
+</script>
+
+</body>
+</html>
