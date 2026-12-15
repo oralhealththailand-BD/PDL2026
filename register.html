@@ -177,7 +177,14 @@ a{color:var(--blue)}
     <div class="note" id="introOnlyLocal" style="display:none;border-left-color:#a5371f;background:#fdf1f0">
       <b>ขณะนี้เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่น</b>
       โควตาสังกัดกระทรวงสาธารณสุขของรุ่นที่ 3 เต็มแล้ว
-      ผู้สังกัด อบจ. และ รพ.สต. ถ่ายโอน ยังสมัครได้ถึงกำหนดปิดรับ
+      ผู้สังกัด อปท. ได้แก่ อบจ. รพ.สต. ถ่ายโอน เทศบาล และ กทม. ยังสมัครได้ถึงกำหนดปิดรับ
+    </div>
+
+    <div class="note" style="border-left-color:#1c4fd8;background:#eef2fd">
+      <b>รุ่นที่ 3 เลื่อนวันอบรมเป็น 10-12 กุมภาพันธ์ 2570</b>
+      จากเดิม 22-24 ธันวาคม 2569 สถานที่เดิมคือ The Imperial Hotel and Convention Centre Phitsanulok
+      จังหวัดพิษณุโลก<br>
+      เปิดรับสมัครเพิ่มเติมจากทุกเขตสุขภาพและทุกสังกัด ถึง 28 ธันวาคม 2569 ประกาศผล 5 มกราคม 2570
     </div>
     <p>การอบรมจัดขึ้น 3 รุ่น รุ่นละ 80 คน แบ่งเป็นสังกัดกระทรวงสาธารณสุข 40 คน และองค์การบริหารส่วนจังหวัด 40 คน ท่านจะถูกจัดเข้ารุ่นตามเขตสุขภาพของจังหวัดที่ปฏิบัติงาน</p>
 
@@ -186,14 +193,14 @@ a{color:var(--blue)}
       <tbody>
         <tr><td>1</td><td>7, 8, 9, 10</td><td>18–20 พ.ย. 2569</td><td>นครราชสีมา</td><td class="wait">2 ต.ค. 2569 (ปิดแล้ว)</td></tr>
         <tr><td>2</td><td>4, 5, 6, 11, 12, 13</td><td>24–26 พ.ย. 2569</td><td>The Idle ปทุมธานี</td><td class="wait">2 ต.ค. 2569 (ปิดแล้ว)</td></tr>
-        <tr><td>3</td><td><b>ทุกเขต</b></td><td>22–24 ธ.ค. 2569</td><td>The Imperial พิษณุโลก</td><td><b>30 พ.ย. 2569</b></td></tr>
+        <tr><td>3</td><td><b>ทุกเขต</b></td><td><b>10–12 ก.พ. 2570</b></td><td>The Imperial พิษณุโลก</td><td><b>28 ธ.ค. 2569</b></td></tr>
       </tbody>
     </table>
 
     <div class="note">
       <b>เกณฑ์การจัดสรรเมื่อมีผู้สมัครเกินโควตา</b>
       1. กระจายให้ครบทุกจังหวัดในเขต จังหวัดละอย่างน้อย 1 คน<br>
-      2. คงสัดส่วนสังกัด สธ ต่อ อบจ. เท่ากับ 50 ต่อ 50 ของโควตาที่เขตได้รับ<br>
+      2. คงสัดส่วนสังกัด สธ ต่อ อปท. เท่ากับ 50 ต่อ 50 ของโควตาที่เขตได้รับ<br>
       3. ส่วนที่เหลือพิจารณาตามลำดับเวลาที่แสดงความประสงค์
     </div>
 
@@ -212,15 +219,15 @@ a{color:var(--blue)}
       <div class="opts" data-name="position_type">
         <label class="opt"><input type="radio" name="position_type" value="นักวิชาการสาธารณสุข" onchange="fillLevels()"><span>นักวิชาการสาธารณสุข</span></label>
         <label class="opt"><input type="radio" name="position_type" value="เจ้าพนักงานทันตสาธารณสุข" onchange="fillLevels()"><span>เจ้าพนักงานทันตสาธารณสุข</span></label>
+        <label class="opt"><input type="radio" name="position_type" value="นักสาธารณสุข" onchange="fillLevels()"><span>นักสาธารณสุข</span></label>
       </div>
     </div>
 
     <div class="field">
       <label class="q">หน่วยบริการที่ปฏิบัติงาน <span class="req">*</span></label>
       <div class="opts" data-name="unit">
-        <label class="opt"><input type="radio" name="unit" value="รพ.สต."><span>โรงพยาบาลส่งเสริมสุขภาพตำบล/ ศูนย์บริการสาธารณสุข</span></label>
-        <label class="opt"><input type="radio" name="unit" value="รพ.ชุมชน"><span>สสจ./ อบจ./ สสอ. /โรงพยาบาลชุมชน/ โรงพยาบาลทั่วไป/ โรงพยาบาลศูนย์</span></label>
-        <label class="opt"><input type="radio" name="unit" value="อื่น" data-fail="1"><span> - </span></label>
+        <label class="opt"><input type="radio" name="unit" value="รพ.สต."><span>หน่วยบริการปฐมภูมิ<small>โรงพยาบาลส่งเสริมสุขภาพตำบล · ศูนย์บริการสาธารณสุข · ศูนย์สุขภาพชุมชน · หน่วยบริการปฐมภูมิอื่น</small></span></label>
+        <label class="opt"><input type="radio" name="unit" value="รพ.ชุมชน"><span>หน่วยงานระดับอำเภอขึ้นไป<small>สสจ. · สสอ. · อบจ. · เทศบาล · โรงพยาบาลชุมชน · โรงพยาบาลทั่วไป · โรงพยาบาลศูนย์</small></span></label>
       </div>
     </div>
 
@@ -267,7 +274,7 @@ a{color:var(--blue)}
       <label class="q">สังกัด <span class="req">*</span></label>
       <div class="opts" data-name="affiliation">
         <label class="opt" id="optMoph"><input type="radio" name="affiliation" value="กระทรวงสาธารณสุข (สสจ.)" onchange="showAssign()"><span>กระทรวงสาธารณสุข <small>ผู้จัดรับผิดชอบค่าที่พัก (พักคู่เท่านั้น) หากประสงค์พักเดี่ยวจะมีข้อคำถามในตอนถัด ๆ ไป</small></span></label>
-        <label class="opt"><input type="radio" name="affiliation" value="อบจ. (รพ.สต. ถ่ายโอน)" onchange="showAssign()"><span>องค์การบริหารส่วนจังหวัด — รพ.สต. ถ่ายโอน - กรุงเทพมหานคร <small>ผู้อบรมเบิกค่าที่พักจากต้นสังกัด</small></span></label>
+        <label class="opt"><input type="radio" name="affiliation" value="อปท. (รพ.สต. ถ่ายโอน)" onchange="showAssign()"><span>องค์กรปกครองส่วนท้องถิ่น (อปท.) <small>อบจ. — รพ.สต. ถ่ายโอน · เทศบาล · กรุงเทพมหานคร &nbsp;|&nbsp; ผู้อบรมเบิกค่าที่พักจากต้นสังกัด</small></span></label>
       </div>
       <div id="onlyLocalNote" class="hint" style="display:none;margin-top:10px;color:#a5371f">
         ขณะนี้โควตาสังกัดกระทรวงสาธารณสุขเต็มแล้ว เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่น
@@ -473,9 +480,9 @@ var RUNS = {
      closeDate:new Date('2026-10-02T16:30:00+07:00'), closeText:'2 ตุลาคม 2569',  announce:'9 ตุลาคม 2569'},
   2:{label:'รุ่นที่ 2', zones:[4,5,6,11,12,13], date:'24–26 พฤศจิกายน 2569', place:'กรุงเทพฯ หรือปริมณฑล', ready:true,
      closeDate:new Date('2026-10-02T16:30:00+07:00'), closeText:'2 ตุลาคม 2569',  announce:'9 ตุลาคม 2569'},
-  3:{label:'รุ่นที่ 3', zones:[1,2,3,4,5,6,7,8,9,10,11,12,13], /* รับทุกเขต */ date:'22–24 ธันวาคม 2569',
+  3:{label:'รุ่นที่ 3', zones:[1,2,3,4,5,6,7,8,9,10,11,12,13], /* รับทุกเขต */ date:'10–12 กุมภาพันธ์ 2570',
      place:'The Imperial Hotel and Convention Centre Phitsanulok จังหวัดพิษณุโลก',    ready:true,
-     closeDate:new Date('2026-11-30T16:30:00+07:00'), closeText:'30 พฤศจิกายน 2569', announce:'4 ธันวาคม 2569'}
+     closeDate:new Date('2026-12-28T16:30:00+07:00'), closeText:'28 ธันวาคม 2569', announce:'5 มกราคม 2570'}
 };
 
 var PROVINCES = [
@@ -570,7 +577,7 @@ function okScreen(){
 
 /* รับเฉพาะ อปท. — ต้องตั้งให้ตรงกับ ONLY_LOCAL ใน Code.gs
    ฝั่งนี้ทำหน้าที่แค่ไม่ให้คนกรอกเสียเวลาฟรี ด่านจริงอยู่ที่เซิร์ฟเวอร์ */
-var ONLY_LOCAL = true;
+var ONLY_LOCAL = false;   /* 15 ธ.ค. 2569 กลับมารับทุกสังกัด ต้องตรงกับ Code.gs */
 
 function applyOnlyLocal(){
   if(!ONLY_LOCAL) return;
@@ -594,7 +601,7 @@ function showAssign(){
   var p=val('province'), a=radio('affiliation'), box=$('assign');
   if(!p){ box.classList.add('hide'); return; }
   var z=zoneOf(p), r=runOf(z);
-  var stay = a ? (a.indexOf('อบจ')>=0
+  var stay = a ? (isLocal(a)
       ? 'รับผิดชอบค่าที่พักเอง (พักคู่) ผู้จัดสำรองห้องให้ได้'
       : 'ผู้จัดรับผิดชอบค่าที่พัก (พักคู่)') : 'เลือกสังกัดเพื่อดูเงื่อนไขค่าที่พัก';
   box.innerHTML =
@@ -611,7 +618,7 @@ function showAssign(){
 
 function okArea(){
   if(!radio('affiliation')) return showErr('กรุณาเลือกสังกัด');
-  if(ONLY_LOCAL && radio('affiliation').indexOf('อบจ')<0)
+  if(ONLY_LOCAL && !isLocal(radio('affiliation')))
     return showErr('ขณะนี้เปิดรับเฉพาะผู้สังกัดองค์กรปกครองส่วนท้องถิ่นเท่านั้น');
   if(!val('province'))      return showErr('กรุณาเลือกจังหวัด');
   var r=runOf(zoneOf(val('province')));
@@ -639,16 +646,25 @@ function okOrg(){
   if(!val('facility')) return showErr('กรุณากรอกชื่อหน่วยบริการ');
   if(!val('district')) return showErr('กรุณากรอกอำเภอ');
   var a=radio('affiliation');
-  $('stayLede').textContent = a.indexOf('อบจ')>=0
-    ? 'ผู้เข้าอบรมสังกัด อบจ. รับผิดชอบค่าที่พักเอง (พักคู่) ขณะนี้อยู่ระหว่างจัดหาที่พักบางรุ่น จะแจ้งอัตราค่าห้องพร้อมประกาศรายชื่อ'
+  $('stayLede').textContent = isLocal(a)
+    ? 'ผู้เข้าอบรมสังกัด อปท. รับผิดชอบค่าที่พักเอง โดยจองกับโรงแรมโดยตรงและเบิกจากต้นสังกัด รายละเอียดการจองและอัตราค่าห้องจะแจ้งในอีเมลยืนยันสิทธิ์'
     : 'ผู้เข้าอบรมสังกัดกระทรวงสาธารณสุข ผู้จัดรับผิดชอบค่าที่พักให้ (พักคู่)';
   go('stay');
 }
 
 var LEVELS = {
   'นักวิชาการสาธารณสุข':['ปฏิบัติการ','ชำนาญการ','ชำนาญการพิเศษ'],
+  'นักสาธารณสุข':['ปฏิบัติการ','ชำนาญการ','ชำนาญการพิเศษ'],
   'เจ้าพนักงานทันตสาธารณสุข':['ปฏิบัติงาน','ชำนาญงาน','อาวุโส']
 };
+
+/* สังกัด อปท. หรือไม่ — จุดเดียวที่ตัดสิน ต้องตรงกับ isLocalGov ใน Code.gs
+   รองรับทั้งคำเก่า "อบจ." และคำใหม่ "อปท." */
+function isLocal(a){
+  a = String(a||'');
+  return a.indexOf('อปท')>=0 || a.indexOf('อบจ')>=0 || a.indexOf('ท้องถิ่น')>=0 ||
+         a.indexOf('เทศบาล')>=0 || a.indexOf('อบต')>=0 || a.indexOf('กรุงเทพมหานคร')>=0;
+}
 
 function fillLevels(){
   var pos=radio('position_type'), sel=$('level');
