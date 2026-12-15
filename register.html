@@ -452,8 +452,8 @@ a{color:var(--blue)}
   <!-- 8 ------------------------------------------------------------ done -->
   <section id="s-done" class="hide">
     <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#1c4fd8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
-    <h2>บันทึกความประสงค์เรียบร้อยแล้ว</h2>
-    <p class="lede">ระบบจะส่งอีเมลยืนยันไปยังอีเมลที่ท่านกรอกไว้</p>
+    <h2 id="doneHead">บันทึกความประสงค์เรียบร้อยแล้ว</h2>
+    <p class="lede" id="doneLede">ระบบจะส่งอีเมลยืนยันไปยังอีเมลที่ท่านกรอกไว้</p>
     <p style="margin:1.2rem 0 .3rem;color:var(--muted);font-size:.88rem;font-weight:500">เลขที่การสมัคร</p>
     <div class="done-code" id="doneCode"></div>
     <dl class="sum" id="doneSum" style="margin-top:1.3rem"></dl>
@@ -753,7 +753,26 @@ function submitForm(){
   fetch(API,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d) })
     .then(function(r){ return r.json(); })
     .then(function(res){
-      if(!res.ok){ throw new Error(res.error||'ส่งข้อมูลไม่สำเร็จ'); }
+      if(!res.ok){
+        /* ได้รับคัดเลือกไปแล้ว ไม่ควรให้เขาพยายามสมัครซ้ำต่อ ต้องพาไปหน้ายืนยันสิทธิ์ */
+        if(res.selected){
+          showErr(res.error+' ');
+          var box=document.getElementById('errBox')||document.querySelector('.err');
+          if(box){ var a2=document.createElement('a'); a2.href='confirm.html';
+            a2.textContent='ไปหน้ายืนยันสิทธิ์'; a2.style.fontWeight='600';
+            box.appendChild(a2); }
+          btn.disabled=false; btn.textContent='ส่งข้อมูล';
+          return;
+        }
+        throw new Error(res.error||'ส่งข้อมูลไม่สำเร็จ');
+      }
+      /* สมัครซ้ำ ระบบอัปเดตใบเดิมให้ เลขที่ไม่เปลี่ยน ต้องบอกให้ชัด
+         ไม่งั้นเขาจะคิดว่าระบบไม่รับ หรือคิดว่ามีใบสมัครสองใบ */
+      if(res.updated){
+        $('doneHead').textContent='อัปเดตใบสมัครเรียบร้อยแล้ว';
+        $('doneLede').textContent='ระบบอัปเดตข้อมูลในใบสมัครเดิมของท่านให้แล้ว '+
+          'เลขที่การสมัครยังเป็นเลขเดิม และไม่มีใบสมัครใหม่เพิ่มขึ้น';
+      }
       $('doneCode').textContent=res.code;
       var h=''; rows(d).forEach(function(r){ h+='<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; });
       $('doneSum').innerHTML=h;
