@@ -755,6 +755,12 @@ function submitForm(){
     .then(function(res){
       if(!res.ok){
         /* ได้รับคัดเลือกไปแล้ว ไม่ควรให้เขาพยายามสมัครซ้ำต่อ ต้องพาไปหน้ายืนยันสิทธิ์ */
+        /* สละสิทธิ์ไปแล้ว อย่าชี้ไปหน้ายืนยันสิทธิ์ เพราะหน้านั้นก็ปฏิเสธเขาเหมือนกัน */
+        if(res.declined){
+          showErr(res.error);
+          btn.disabled=false; btn.textContent='ส่งข้อมูล';
+          return;
+        }
         if(res.selected){
           showErr(res.error+' ');
           var box=document.getElementById('errBox')||document.querySelector('.err');
@@ -772,6 +778,24 @@ function submitForm(){
         $('doneHead').textContent='อัปเดตใบสมัครเรียบร้อยแล้ว';
         $('doneLede').textContent='ระบบอัปเดตข้อมูลในใบสมัครเดิมของท่านให้แล้ว '+
           'เลขที่การสมัครยังเป็นเลขเดิม และไม่มีใบสมัครใหม่เพิ่มขึ้น';
+      }
+      /* เคยสละสิทธิ์แล้วกลับมาสมัครใหม่ ต้องบอกให้ชัดว่าต้องทำอะไรต่อ
+         ไม่งั้นคนที่ได้สิทธิ์คืนจะนั่งรอประกาศผล ทั้งที่ต้องไปกดยืนยันเอง */
+      if(res.reopened==='restore'){
+        $('doneHead').textContent='เปิดสิทธิ์ให้ท่านอีกครั้งแล้ว';
+        $('doneLede').innerHTML='เนื่องจากวันอบรมเปลี่ยนไป ระบบได้ยกเลิกการสละสิทธิ์เดิมของท่าน '+
+          'และคืนสิทธิ์เข้าอบรมให้แล้ว <b>ขั้นตอนยังไม่เสร็จ</b> '+
+          'กรุณาไปที่หน้ายืนยันสิทธิ์เพื่อกดยืนยันอีกครั้ง มิฉะนั้นจะยังไม่ถือว่าท่านรับที่นั่ง';
+        var go2=document.createElement('a');
+        go2.href='confirm.html'; go2.className='btn';
+        go2.textContent='ไปหน้ายืนยันสิทธิ์';
+        go2.style.cssText='display:block;text-align:center;margin-top:1.2rem;text-decoration:none';
+        $('doneSum').parentNode.insertBefore(go2, $('doneSum').nextSibling);
+      }
+      if(res.reopened==='pool'){
+        $('doneHead').textContent='รับใบสมัครของท่านอีกครั้งแล้ว';
+        $('doneLede').textContent='ระบบได้ยกเลิกการสละสิทธิ์เดิมของท่าน '+
+          'และนำใบสมัครกลับเข้าสู่การพิจารณาจัดสรรที่นั่งรอบใหม่';
       }
       $('doneCode').textContent=res.code;
       var h=''; rows(d).forEach(function(r){ h+='<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; });
